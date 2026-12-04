@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Your voice: the reference clip stays on your machine (this repo is public)
+voices/*/ref.*
+!voices/*/README.txt
+
+# Generated or recorded audio (re-made by `narration tts` / `narration build`)
+episodes/*/audio/
+episodes/*/build/
+*.wav
+*.mp3
+*.m4a
+*.flac
+
+# Rendered video and frames
+renders/
+frames/
+*.mp4
+*.mov
+*.webm
+*.gif
+
+# Model caches, editors, OS
+.cache/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
