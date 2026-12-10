@@ -1,0 +1,31 @@
+# Pronunciation fixes for TTS. Only the audio uses these; captions keep the script's spelling.
+# Keys match whole words. Entries under `exact` are case-sensitive (good for single letters);
+# entries under `words` ignore case. Values are what the voice should say.
+# A capital letter that starts a sentence ("A whole space...") is read as a word, not a letter.
+# Add entries only when you hear a word come out wrong; respellings can change the voice's rhythm.
+# For one-off fixes, give the beat a `say:` line instead (see README).
+exact:
+  A: Ay
+  B: Bee
+  C: See
+  f: eff
+  g: gee
+  h: aitch
+  F: eff
+  G: gee
+words:
+  .docx: dot docks
+  .pdf: dot P D F
+  .png: dot P N G
+  docx: docks
+  pdf: P D F
+  png: P N G
+  Yoneda: yo-NAY-da
+  hom: hohm
+  hom-set: hohm set
+  hom-sets: hohm sets
+  °C: degrees Celsius
+  °F: degrees Fahrenheit
+  "→": to
+  "≤": is less than or equal to
+  "×": times
