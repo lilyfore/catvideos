@@ -11,13 +11,15 @@ episodes/ep01/script.yaml ──tts (Qwen3-TTS)──▶ audio/b1.wav … ──
 
 ## Setup (on the machine with the GPU)
 
-Windows + conda (e.g. your `vidgen` env):
+Windows + conda (e.g. your `vidgen` env, which already has PyTorch with CUDA):
 ```bash
 conda activate vidgen
-conda install -c conda-forge ffmpeg          # skip if `ffmpeg -version` already works
-# PyTorch with CUDA first: pick the command for your CUDA version at https://pytorch.org/get-started/locally/
+winget install Gyan.FFmpeg                   # or: conda install -c conda-forge ffmpeg
 pip install -e ".[tts,dev]"                  # Qwen3-TTS + faster-whisper
+python -c "import torch; print(torch.__version__, torch.cuda.is_available())"   # should print True
 ```
+If that prints `False`, reinstall torch and torchaudio for your CUDA version from
+https://pytorch.org/get-started/locally/.
 The first run downloads the Qwen3-TTS model (~4 GB for 1.7B) and the whisper model used for
 checking (`small.en`, ~0.5 GB). With less than ~8 GB of VRAM, use the 0.6B model (see below).
 `flash-attn` is optional (it lowers VRAM) and hard to install on Windows; the pipeline uses it only
