@@ -7,7 +7,7 @@ animates the scenes in sync with it.
 ## Layout
 
 ```
-narration/        voiceover pipeline: script beats -> F5-TTS -> loudnorm -> word alignment
+narration/        voiceover pipeline: script beats -> Qwen3-TTS -> loudnorm -> word alignment
 animate/          frame rendering synced to build/timing.json (coming)
 episodes/epNN/    script.yaml per episode; audio/ and build/ are generated and not committed
 voices/default/   put ref.wav + ref.txt here locally (ignored by git)
@@ -31,6 +31,6 @@ narration tts episodes/ep01 --then-build   # voiceover + build/timing.json + bui
 Full pipeline docs live in `narration/README.md`.
 
 ## Notes
-- The F5-TTS pretrained model is CC-BY-NC (non-commercial). Fine for unmonetized posts; check
-  before monetizing.
+- The default voice engine, Qwen3-TTS, is Apache 2.0 (code and weights), so monetized videos are fine.
+  F5-TTS is still available (`tts: {engine: f5}`), but its weights are non-commercial only.
 - Your voice reference clip and all generated audio/video stay out of git (see `.gitignore`).

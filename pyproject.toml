@@ -12,7 +12,8 @@ dependencies = ["numpy", "pyyaml", "pillow"]
 
 [project.optional-dependencies]
 align = ["faster-whisper>=1.0"]
-tts = ["f5-tts>=1.1", "faster-whisper>=1.0"]
+tts = ["qwen-tts>=0.1.1", "faster-whisper>=1.0"]
+f5 = ["f5-tts>=1.1", "faster-whisper>=1.0"]  # F5-TTS weights are CC-BY-NC: non-commercial only
 dev = ["pytest"]
 
 [project.scripts]

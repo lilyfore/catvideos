@@ -1,0 +1,31 @@
+episode: 1
+title: Math from a bird's-eye view
+fps: 30
+# seconds of silence added around the cleaned clips
+padding: {lead_in: 0.3, between_beats: 0.35, tail: 0.8}
+# Narration may hold sync marks like {shrink}: not spoken, timed to the start of the next word.
+beats:
+  - id: b1
+    narration: "Most math is done up close. One number. One point. One {vector}vector at a time."
+    on_screen: Tight close-up of a single gold vector on a grid
+  - id: b2
+    narration: "But what if you {zoom}zoomed out? Far enough that a whole space, every point and every vector in it, shrinks down to a {dot}single dot."
+    on_screen: Camera pulls back and the grid shrinks into one station
+  - id: b3
+    narration: "Now it's one stop on a {map}much bigger map. That's the bird's-eye view of category theory: it doesn't look inside the dots, it studies how they {connect}connect."
+    on_screen: More stations appear and the lines draw themselves between them
+  - id: b4
+    narration: "The things are called {objects}objects. The connections are called {morphisms}morphisms, or just {arrows}arrows."
+    on_screen: "\"object\" and \"arrow\" labels pop in, then the letters A, B, C"
+  - id: b5
+    narration: "Every arrow has a start and an end. We write: {f}f, from A to B."
+    on_screen: "Train rides from A to B along the orange line; f : A → B appears below"
+  - id: b6
+    narration: "And here's the trick: the objects could be anything. {cities}Cities and flights. {files}Files and converters. {people}People and who knows who."
+    on_screen: Tabs cycle through cities, files, people; labels change to .docx, .pdf, .png
+  - id: b7
+    narration: "The picture never changes. That {shape}shared shape is what category theory studies."
+    on_screen: Labels fade away and the lines pulse once
+  - id: b8
+    narration: "Next time: what happens when you follow {two}two arrows in a row?"
+    on_screen: Train reaches B and stops, the teal line glows, end card
