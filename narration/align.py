@@ -32,15 +32,32 @@ def norm(word: str) -> str:
 
 
 @lru_cache(maxsize=2)
-def _model(name: str):
+def _model(name: str, device: str = "auto"):
     from faster_whisper import WhisperModel
-    return WhisperModel(name, device="auto", compute_type="int8")
+    return WhisperModel(name, device=device, compute_type="int8")
+
+
+_device = "auto"  # becomes "cpu" once the GPU libraries turn out to be unusable
 
 
 def transcribe(path: str | Path, prompt: str = "", model: str = DEFAULT_MODEL) -> list[AsrWord]:
-    segments, _ = _model(model).transcribe(str(path), language="en", word_timestamps=True,
-                                           initial_prompt=prompt or None, beam_size=5,
-                                           condition_on_previous_text=False)
+    global _device
+    try:
+        return _transcribe(path, prompt, model, _device)
+    except RuntimeError as e:
+        # CTranslate2 needs the CUDA 12 cuBLAS, which a newer PyTorch doesn't ship; it only notices
+        # on the first encode ("Library cublas64_12.dll is not found or cannot be loaded").
+        if _device == "cpu" or "cannot be loaded" not in str(e):
+            raise
+        print(f"  speech recognition: {e}; using the CPU instead")
+        _device = "cpu"
+        return _transcribe(path, prompt, model, _device)
+
+
+def _transcribe(path: str | Path, prompt: str, model: str, device: str) -> list[AsrWord]:
+    segments, _ = _model(model, device).transcribe(str(path), language="en", word_timestamps=True,
+                                                   initial_prompt=prompt or None, beam_size=5,
+                                                   condition_on_previous_text=False)
     return [AsrWord(w.word.strip(), float(w.start), float(w.end))
             for seg in segments for w in (seg.words or []) if w.word.strip()]
 
