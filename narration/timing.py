@@ -52,11 +52,28 @@ def group_captions(beats: list[dict], max_chars: int = 16, max_words: int = 4, m
                     or len(cur) >= max_words):
                 caps.append({"start": round(cur[0]["start"], 3), "end": round(cur[-1]["end"], 3), "beat": b["id"], "words": cur})
                 cur = []
+    caps = _merge_orphans(caps, max_gap)
     # hold each caption until the next one appears, up to 0.6 s of silence
     for c, n in zip(caps, caps[1:] + [None]):
         hold = c["end"] + 0.6
         c["end"] = round(min(hold, n["start"]) if n else hold, 3)
     return caps
+
+
+def _merge_orphans(caps: list[dict], max_gap: float, max_chars: int = 21) -> list[dict]:
+    """Join a lone last word ("time.") to the chunk before it when the line still fits the frame."""
+    out: list[dict] = []
+    for c in caps:
+        p = out[-1] if out else None
+        if (p and len(c["words"]) == 1 and p["beat"] == c["beat"]
+                and not p["words"][-1]["text"].endswith((".", "?", "!"))
+                and c["start"] - p["end"] <= max_gap
+                and len(" ".join(w["text"] for w in p["words"] + c["words"])) <= max_chars):
+            p["words"] = p["words"] + c["words"]
+            p["end"] = c["end"]
+        else:
+            out.append(c)
+    return out
 
 
 def build_timing(script: Script, beat_words: list[list[tuple[float, float]]], beat_lens: list[float],

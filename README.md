@@ -8,8 +8,8 @@ captions, and Python (Pillow + ffmpeg) animates the scenes in sync with it.
 
 ```
 narration/        voiceover pipeline: script beats -> Qwen3-TTS -> loudnorm -> word alignment
-animate/          frame rendering synced to build/timing.json (coming)
-episodes/epNN/    script.yaml per episode; audio/ and build/ are generated and not committed
+animate/          shared look (palette, stations, lines, train, captions) and the renderer
+episodes/epNN/    script.yaml and scenes.py per episode; audio/ and build/ are generated and not committed
 voices/default/   your ref.wav + ref.txt go here (kept out of git)
 lexicon.yaml      pronunciation fixes shared by every episode
 tests/
@@ -46,11 +46,21 @@ Outputs in `episodes/ep01/build/`:
 - `timing.json`: when each beat, word and `{mark}` happens, plus the caption chunks. The animation reads this.
 - `captions.srt`: plain subtitles.
 
+## Make the video
+
+```bash
+animate render episodes/ep01               # build/ep01.mp4, synced to build/timing.json
+animate render episodes/ep01 --beats b3,b6 # after an edit: redo those beats, reuse the rest
+animate still episodes/ep01 21.9 30.6      # single frames, to check a change quickly
+```
+Details are in [animate/README.md](animate/README.md).
+
 ## Other commands
 
 ```bash
 narration script episodes/ep01                 # beats, estimated length, what the voice will say
 narration build episodes/ep01 --placeholder    # timing from the text alone, to animate before audio exists
+narration time episodes/ep01 --track voice.wav # timing for one finished track (pip install -e ".[track]")
 narration tts episodes/ep01 --takes 3          # 3 takes per beat; keeps the best, all saved in audio/takes/
 pytest                                         # tests
 ```
