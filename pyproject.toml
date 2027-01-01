@@ -8,19 +8,24 @@ version = "0.1.0"
 description = "Short category theory explainer videos: narration pipeline and Python animation"
 readme = "README.md"
 requires-python = ">=3.10"
-dependencies = ["numpy", "pyyaml", "pillow"]
+dependencies = ["numpy", "pyyaml", "pillow", "matplotlib"]  # matplotlib: Computer Modern fonts
 
 [project.optional-dependencies]
 align = ["faster-whisper>=1.0"]
+track = ["pocketsphinx>=5.0"]  # times a finished voiceover without downloading a model
 tts = ["qwen-tts>=0.1.1", "faster-whisper>=1.0"]
 f5 = ["f5-tts>=1.1", "faster-whisper>=1.0"]  # F5-TTS weights are CC-BY-NC: non-commercial only
 dev = ["pytest"]
 
 [project.scripts]
 narration = "narration.cli:run"
+animate = "animate.cli:run"
 
 [tool.setuptools.packages.find]
 include = ["narration*", "animate*"]
+
+[tool.setuptools.package-data]
+animate = ["fonts/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -28,6 +28,9 @@ def main(argv: list[str] | None = None) -> int:
     t.add_argument("--device", default=None, help="cuda, cpu, mps (default: auto)")
     t.add_argument("--then-build", action="store_true", help="run `build` afterwards")
     t.add_argument("--model", default=None, help="faster-whisper model for checking/aligning")
+    k = sub.add_parser("time", help="write build/timing.json for a finished voiceover track (needs pocketsphinx)")
+    k.add_argument("episode")
+    k.add_argument("--track", required=True, help="the full voiceover, with its pauses between beats")
     s = sub.add_parser("script", help="print the beats and estimated read-aloud length")
     s.add_argument("episode")
     a = p.parse_args(argv)
@@ -40,6 +43,9 @@ def main(argv: list[str] | None = None) -> int:
                  retries=a.retries, check=not a.no_check, device=a.device, whisper_model=a.model)
         if a.then_build:
             build(a.episode, model=a.model)
+    elif a.cmd == "time":
+        from .track import time_track
+        time_track(a.episode, a.track)
     elif a.cmd == "script":
         from pathlib import Path
 
