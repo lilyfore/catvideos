@@ -2,10 +2,10 @@
 # Keys match whole words. Entries under `exact` are case-sensitive (good for single letters);
 # entries under `words` ignore case. Values are what the voice should say.
 # A capital letter that starts a sentence ("A whole space...") is read as a word, not a letter.
+# "A" has no entry on purpose: the voice says it right as is, and "Ay" came out as "eye".
 # Add entries only when you hear a word come out wrong; respellings can change the voice's rhythm.
 # For one-off fixes, give the beat a `say:` line instead (see README).
 exact:
-  A: Ay
   B: Bee
   C: See
   f: eff
